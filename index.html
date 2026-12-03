@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心飞为你飞 · ITXINFEI</title>
+<meta name="description" content="心飞系列开源项目：Spring Boot 4 + Vue 3，每个项目带在线演示。">
+<style>
+  :root{
+    --brand:#1b4d7a;
+    --brand-soft:#eef3f8;
+    --text-strong:#14181d;
+    --text-body:#3f4750;
+    --text-muted:#7b848f;
+    --line:#e3e7ec;
+    --surface:#ffffff;
+    --space-1:4px; --space-2:8px; --space-3:12px;
+    --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px;
+    --radius-sm:4px; --radius-md:6px; --radius-lg:12px;
+    --font:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--surface);color:var(--text-body);
+    font-family:var(--font);font-size:15px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:var(--space-7) var(--space-5);}
+  header{border-bottom:1px solid var(--line);padding-bottom:var(--space-5);}
+  h1{
+    margin:0 0 var(--space-2);font-size:26px;line-height:1.3;
+    color:var(--text-strong);font-weight:600;letter-spacing:.02em;
+  }
+  .tagline{margin:0 0 var(--space-4);color:var(--text-body);max-width:100%;}
+  .links{display:flex;flex-wrap:wrap;gap:var(--space-3);font-size:14px;}
+  .links a{
+    color:var(--brand);text-decoration:none;
+    padding:var(--space-1) var(--space-3);border:1px solid var(--line);
+    border-radius:var(--radius-md);background:var(--brand-soft);
+  }
+  .links a:hover{border-color:var(--brand);}
+  .stack{
+    margin-top:var(--space-4);font-size:13px;color:var(--text-muted);
+    line-height:1.9;
+  }
+  h2{
+    margin:var(--space-7) 0 var(--space-4);font-size:16px;font-weight:600;
+    color:var(--text-strong);letter-spacing:.04em;
+  }
+  .list{border-top:1px solid var(--line);}
+  .row{
+    display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;
+    gap:var(--space-4);align-items:baseline;
+    padding:var(--space-4) 0;border-bottom:1px solid var(--line);
+  }
+  .name{color:var(--text-strong);font-weight:600;font-size:15px;}
+  .desc{color:var(--text-body);font-size:14px;min-width:0;}
+  .go{display:flex;gap:var(--space-3);white-space:nowrap;font-size:13px;}
+  .go a{color:var(--brand);text-decoration:none;}
+  .go a:hover{text-decoration:underline;}
+  .note{margin:0;}
+  .inline-link{color:var(--brand);text-decoration:none;}
+  .inline-link:hover{text-decoration:underline;}
+  footer{
+    margin-top:var(--space-7);padding-top:var(--space-5);
+    border-top:1px solid var(--line);font-size:13px;color:var(--text-muted);
+    line-height:1.9;
+  }
+  footer a{color:var(--text-body);text-decoration:none;}
+  footer a:hover{color:var(--brand);}
+  @media (max-width:640px){
+    .wrap{padding:var(--space-6) var(--space-4);}
+    h1{font-size:22px;}
+    .row{grid-template-columns:1fr;gap:var(--space-2);}
+    .go{flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>心飞为你飞</h1>
+    <p class="tagline">把行业业务做成能跑通全链路的开源系统：Spring Boot 4 + Vue 3，每个项目都带在线演示。</p>
+    <nav class="links">
+      <a href="https://itxinfei.github.io/hub/">项目导航</a>
+      <a href="https://github.com/itxinfei">GitHub</a>
+      <a href="https://gitee.com/itxinfei">Gitee</a>
+      <a href="https://www.npmjs.com/package/@itxinfei/pm-ai-skill">pm-ai-skill</a>
+    </nav>
+    <p class="stack">JDK 25 · Spring Boot 4.0.10 · Spring Cloud 2025.1.5 · MySQL 8.4 · Redis 8 · Nacos · Seata · Elasticsearch · Vue 3.5 · uni-app · Tauri 2</p>
+  </header>
+
+  <main>
+    <h2>精选项目</h2>
+    <div class="list">
+      <div class="row">
+        <span class="name">心飞外卖</span>
+        <span class="desc">堂食 + 外卖 + 配送三端一体，单 Jar 部署。</span>
+        <span class="go"><a href="https://itxinfei-xfwm.pages.dev/xfwm/">官网</a><a href="https://github.com/itxinfei/xfwm">仓库</a></span>
+      </div>
+      <div class="row">
+        <span class="name">心飞物流</span>
+        <span class="desc">寄件 → 调度 → 轨迹 → 签收结算，四端协同。</span>
+        <span class="go"><a href="https://itxinfei-xfwl.pages.dev/xfwl/">官网</a><a href="https://github.com/itxinfei/xfwl">仓库</a></span>
+      </div>
+      <div class="row">
+        <span class="name">心飞家政</span>
+        <span class="desc">用户下单、机构抢单、平台按比例抽成。</span>
+        <span class="go"><a href="https://itxinfei-xfjz.pages.dev/xfjz/">官网</a><a href="https://github.com/itxinfei/xfjz">仓库</a></span>
+      </div>
+      <div class="row">
+        <span class="name">心飞餐饮</span>
+        <span class="desc">点餐、收银、挂账、经营报表的多租户 SaaS。</span>
+        <span class="go"><a href="https://itxinfei-xfcy.pages.dev/xfcy/">官网</a><a href="https://github.com/itxinfei/xfcy">仓库</a></span>
+      </div>
+      <div class="row">
+        <span class="name">心飞健康</span>
+        <span class="desc">体检预约 + 健康评估，两条业务线共库。</span>
+        <span class="go"><a href="https://itxinfei-xfjk.pages.dev/xfjk/">官网</a><a href="https://github.com/itxinfei/xfjk">仓库</a></span>
+      </div>
+      <div class="row">
+        <span class="name">心飞交友</span>
+        <span class="desc">卡片匹配、圈子、短视频、IM 的社交平台。</span>
+        <span class="go"><a href="https://itxinfei-xfjy.pages.dev/xfjy/">官网</a><a href="https://github.com/itxinfei/xfjy">仓库</a></span>
+      </div>
+      <div class="row">
+        <span class="name">心飞笔记</span>
+        <span class="desc">Windows 桌面 Markdown 编辑器，本地优先。</span>
+        <span class="go"><a href="https://github.com/itxinfei/xfmd">仓库</a></span>
+      </div>
+      <div class="row">
+        <span class="name">pm-ai-skill</span>
+        <span class="desc">产品经理 76 个能力模块的 AI 助手。</span>
+        <span class="go"><a href="https://itxinfei.github.io/pm-ai-skill/">介绍</a><a href="https://github.com/itxinfei/pm-ai-skill">仓库</a></span>
+      </div>
+    </div>
+
+    <h2>完整清单</h2>
+    <p class="desc note">16 个心飞系列项目按「在维护 / 学习归档」分开，支持搜索，见 <a class="inline-link" href="https://itxinfei.github.io/hub/">项目导航</a>。</p>
+  </main>
+
+  <footer>
+    心飞系列采用双许可：默认 AGPL-3.0（OSI 认证的开源协议），可免费使用、修改、分发，包括商业用途；通过网络向用户提供服务时须公开修改后的源码，需要闭源商用可购买商业许可。课程项目为 Apache-2.0，工具类项目为 MIT，具体以各仓库 LICENSE 为准。
+  </footer>
+</div>
+</body>
+</html>
