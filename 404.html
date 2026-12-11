@@ -12,7 +12,7 @@
       background: #f5f6f8; color: #1f2937; padding: 24px;
     }
     .card {
-      background: #fff; border-radius: 16px; padding: 40px 32px; max-width: 480px; width: 100%;
+      background: #fff; border-radius: 16px; padding: 40px 32px; max-width: 460px; width: 100%;
       text-align: center; box-shadow: 0 8px 30px rgba(15, 23, 42, .08);
     }
     .logo {
@@ -21,7 +21,7 @@
       color: #fff; font-size: 30px; font-weight: 700;
     }
     h1 { font-size: 20px; margin-bottom: 12px; }
-    p { font-size: 14px; line-height: 1.7; color: #4b5563; margin-bottom: 20px; word-break: break-all; }
+    p { font-size: 14px; line-height: 1.7; color: #4b5563; margin-bottom: 20px; }
     a.btn {
       display: inline-block; padding: 12px 28px; border-radius: 999px; background: #c8102e;
       color: #fff; text-decoration: none; font-size: 15px; font-weight: 600;
@@ -39,29 +39,62 @@
   </div>
   <script>
     (function () {
-      // 旧心飞物流 project pages 路径前缀 /xfwl/ 已迁移到 /itxinfei-logistics/。
-      // 仓根 404.html 是 GitHub Pages 全站未匹配路径的兜底，因此在这里统一处理旧深链，
-      // 保留后续 pathname、search 与 hash（SPA 路由在 hash 中）。
-      var OLD_PREFIX = '/xfwl/';
-      var NEW_LOGISTICS = 'https://itxinfei.github.io/itxinfei-logistics/';
+      // 心飞系列仓库改名后，旧 project pages 前缀整体迁移到 itxinfei-<业务>。
+      // 仓根 404.html 是 GitHub Pages 全站未匹配路径的兜底，这里统一处理旧深链，
+      // 保留后续 pathname、search 与 hash（SPA 路由常放在 hash 中）。
+      var MAP = {
+      '/xfcj/': 'itxinfei-lottery',
+      '/xfcy/': 'itxinfei-catering',
+      '/xfdj/': 'itxinfei-onsite',
+      '/xfim/': 'itxinfei-im',
+      '/xfjk/': 'itxinfei-health',
+      '/xfjr/': 'itxinfei-finance',
+      '/xfjz/': 'itxinfei-housekeeping',
+      '/xfmd/': 'itxinfei-markdown',
+      '/xfqx/': 'itxinfei-auth',
+      '/xftt/': 'itxinfei-news',
+      '/xfwm/': 'itxinfei-takeout',
+      '/xfwms/': 'itxinfei-wms',
+      '/xfyl/': 'itxinfei-eldercare',
+      '/xfwl/': 'itxinfei-logistics',
+      '/xfhj/': 'itxinfei-callcenter'
+      };
+      var NAME = {
+        '/xfcj/': '心飞抽奖',
+        '/xfcy/': '心飞餐饮',
+        '/xfdj/': '心飞到家',
+        '/xfim/': '心飞IM',
+        '/xfjk/': '心飞健康',
+        '/xfjr/': '心飞金融',
+        '/xfjz/': '心飞家政',
+        '/xfmd/': '心飞笔记',
+        '/xfqx/': '心飞权限',
+        '/xftt/': '心飞头条',
+        '/xfwm/': '心飞外卖',
+        '/xfwms/': '心飞仓储',
+        '/xfyl/': '心飞养老',
+        '/xfwl/': '心飞物流',
+        '/xfhj/': '心飞呼叫'
+      };
       var HOME = 'https://itxinfei.github.io/';
       var path = window.location.pathname || '/';
-      var isXfwl = path === '/xfwl' || path.indexOf(OLD_PREFIX) === 0;
 
-      if (isXfwl) {
-        var rest = path === '/xfwl' ? '' : path.slice(OLD_PREFIX.length);
-        var target = NEW_LOGISTICS + rest + (window.location.search || '') + (window.location.hash || '');
-        document.getElementById('title').textContent = '心飞物流站点已迁移';
-        document.getElementById('msg').textContent = '正在跳转到新地址：' + target;
-        document.getElementById('manual').href = target;
-        document.getElementById('tip').textContent = '新地址：itxinfei.github.io/itxinfei-logistics/';
-        window.location.replace(target);
-      } else {
-        // 非 /xfwl/ 的其它 404（如个人主页下的错误路径）回退到个人主页根
-        document.getElementById('msg').textContent = '你访问的页面不存在，正在返回首页…';
-        document.getElementById('manual').href = HOME;
-        window.location.replace(HOME);
+      for (var prefix in MAP) {
+        if (path === prefix.replace(/\/$/, '') || path.indexOf(prefix) === 0) {
+          var rest = path === prefix.replace(/\/$/, '') ? '' : path.slice(prefix.length);
+          var target = 'https://itxinfei.github.io/' + MAP[prefix] + '/' + rest +
+                       (window.location.search || '') + (window.location.hash || '');
+          document.getElementById('title').textContent = NAME[prefix] + '站点已迁移';
+          document.getElementById('msg').textContent = '正在跳转到新地址：' + target;
+          document.getElementById('manual').href = target;
+          document.getElementById('tip').textContent = '新地址：itxinfei.github.io/' + MAP[prefix] + '/';
+          window.location.replace(target);
+          return;
+        }
       }
+
+      // 其它未匹配路径回退到个人主页根
+      window.location.replace(HOME);
     })();
   </script>
 </body>

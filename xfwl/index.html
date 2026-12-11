@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>心飞物流 · 地址已迁移</title>
+  <link rel="canonical" href="https://itxinfei.github.io/itxinfei-logistics/">
   <meta http-equiv="refresh" content="0; url=https://itxinfei.github.io/itxinfei-logistics/">
+  <meta name="robots" content="noindex">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -33,14 +35,21 @@
 <body>
   <div class="card">
     <div class="logo">心</div>
-    <h1>心飞物流站点已迁移</h1>
+    <h1>心飞物流 站点已迁移</h1>
     <p>旧地址 <strong>itxinfei.github.io/xfwl/</strong> 已停用，正在为你跳转到新地址。<br>如未自动跳转，请点击下方按钮。</p>
     <a class="btn" href="https://itxinfei.github.io/itxinfei-logistics/">前往新站点</a>
     <div class="tip">新地址：itxinfei.github.io/itxinfei-logistics/</div>
   </div>
   <script>
-    // 双保险：meta refresh 之外再用 JS 立即替换，避免个别浏览器不执行 meta 刷新
-    window.location.replace('https://itxinfei.github.io/itxinfei-logistics/');
+    (function () {
+      var from = '/xfwl/';
+      var to = 'https://itxinfei.github.io/itxinfei-logistics/';
+      var path = window.location.pathname || '/';
+      if (path.indexOf(from) === 0) {
+        to += path.slice(from.length);
+      }
+      window.location.replace(to + (window.location.search || '') + (window.location.hash || ''));
+    })();
   </script>
 </body>
 </html>
