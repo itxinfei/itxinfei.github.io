@@ -82,12 +82,12 @@
       for (var prefix in MAP) {
         if (path === prefix.replace(/\/$/, '') || path.indexOf(prefix) === 0) {
           var rest = path === prefix.replace(/\/$/, '') ? '' : path.slice(prefix.length);
-          var target = 'https://itxinfei.github.io/' + MAP[prefix] + '/' + rest +
+          var target = 'https://' + MAP[prefix] + '.pages.dev/' + rest +
                        (window.location.search || '') + (window.location.hash || '');
           document.getElementById('title').textContent = NAME[prefix] + '站点已迁移';
           document.getElementById('msg').textContent = '正在跳转到新地址：' + target;
           document.getElementById('manual').href = target;
-          document.getElementById('tip').textContent = '新地址：itxinfei.github.io/' + MAP[prefix] + '/';
+          document.getElementById('tip').textContent = '新地址：' + MAP[prefix] + '.pages.dev/';
           window.location.replace(target);
           return;
         }
