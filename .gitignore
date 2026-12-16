@@ -32,3 +32,5 @@ target/
 !.env.example
 *.pem
 *.key
+# Cloudflare wrangler 本地部署缓存
+.wrangler/
